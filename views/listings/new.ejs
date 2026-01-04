@@ -1,0 +1,91 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="row mt-3">
+        <br>
+    <div class="col-8 offset-2">
+    <h2>Create a new listing</h2>
+    
+    <form 
+        method="post"  
+        action="/listings" 
+        novalidate 
+        class="needs-validation"
+        enctype="multipart/form-data"
+        >
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input 
+                name="listing[title]" 
+                placeholder="Add a catchy title" 
+                class="form-control"
+                required
+            />
+            <div class="valid-feedback">
+                Looks Good
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea 
+                name="listing[description]" 
+                class="form-control"
+                required>
+
+            </textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label for="image" class="form-label">upload Image</label>
+            <input 
+                type="file" 
+                name="listing[image]" 
+                required
+                class="form-control"/>
+        </div>
+        
+        <div class="row">
+        <div class="mb-3 col-md-4" >
+            <label for="price" class="form-label">Price</label>
+            <input  placeholder="1200" name="listing[price]" class="form-control" required/>
+            <div class="invalid-feedback">Give valid price</div>
+        </div>
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="listing[country]" placeholder="India" class="form-control" required/>
+                    <div class="invalid-feedback">Give valid country name</div>
+
+        </div>
+
+        </div>
+
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" name="listing[location]" placeholder="Jaipur,Rajasthan" class="form-control"required/>
+                    <div class="invalid-feedback">Give valid location</div>
+
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select  name="listing[category]" class="form-control"required>
+                <option value="trending" selected>Trending</option>
+                <option value="rooms">Rooms</option>
+                <option value="iconic cities">Iconic Cities</option>
+                <option value="mountains">Mountains</option>
+                <option value="castles">Castles</option>
+                <option value="pools">Pools</option>
+                <option value="camping">Camping</option>
+                <option value="farms">Farms</option>
+                <option value="arctic">Arctic</option>
+            </select>
+        </div>
+        
+        <button class="btn btn-dark btn-add mt-3">Add</button>
+    </form>
+    <br><br>
+    </div>
+    
+    
+    
+

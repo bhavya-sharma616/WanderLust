@@ -1,0 +1,148 @@
+body{
+    font-family: "DM Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.container{
+    flex:1;
+}
+/*Navbar*/
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+.nav-link{
+    color: #222222 !important;
+}
+
+/*Footer*/
+
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+.f-info-links,.f-info-socials,.f-info-brand{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.f-info-socials i{
+    font-size: 1.3rem;
+    margin-right: 0.7rem;
+}
+.f-info{
+    vertical-align: middle;
+    height: 5rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+    text-align: center;
+}
+
+/*CARDS*/
+
+.listing-card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+.card-img-top{
+    border-radius:1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-body{
+    padding: 0 !important;
+}
+.listing-link{
+    text-decoration: none;
+}
+.card-img-overlay{
+    opacity: 0;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+/*new page*/
+.btn-add{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/*edit page*/
+.edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+/*show page*/
+.show-btn{
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 1.5rem;
+        margin-top: 1rem;
+        width: 90%;
+        max-width: 1100px;
+    
+}
+.card-layout{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 0;
+}
+
+.reviews-row .card{
+    border: none;
+}
+
+.show-card{
+    margin: 1rem auto;
+    width: 70%;
+    max-width: 900px;
+}
+
+.show-img{
+    height: 40vh;
+}
+
+/* Review card boundary and accent */
+.reviews-row .card{
+    position: relative;
+    border: 1px solid #e6e6e6;
+    border-radius: 0.6rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    overflow: hidden;
+    background: #fff;
+}
+.reviews-row .card .card-body{
+    padding: 1rem;
+}
+.reviews-row .card::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    /*background: linear-gradient(180deg,#fe424d,#ff8a80);*/
+}
+
+.reviews-row .col-md-6{
+    display: flex;
+}
+.reviews-row .col-md-6 .card{
+    flex: 1 1 auto;
+}
+

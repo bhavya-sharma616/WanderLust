@@ -1,0 +1,49 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="container">
+    <h1 style="margin: 2rem 0;">Search Results for "<%= location %>"</h1>
+    
+    <% if(searchResults.length > 0) { %>
+        <div class="row">
+            <% searchResults.forEach((listing) => { %>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <img src="<%= listing.image.url %>" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= listing.title %></h5>
+                            <p class="card-text text-muted">
+                                <i class="fa-solid fa-location-dot"></i> 
+                                <%= listing.location %>, <%= listing.country %>
+                            </p>
+                            <p class="card-text"><strong>$<%= listing.price %></strong> per night</p>
+                            <p class="card-text">
+                                <small class="text-muted"><%= listing.description.substring(0, 80) %>...</small>
+                            </p>
+                            <a href="/listings/<%= listing._id %>" class="btn btn-search">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">No Results Found</h4>
+            <p>Sorry, we couldn't find any listings in <strong>"<%= location %>"</strong>. Try searching for a different location!</p>
+            <hr>
+            <a href="/listings" class="btn btn-primary">View All Listings</a>
+        </div>
+    <% } %>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 4px 15px rgba(233, 47, 47, 0.2);
+    }
+    .card-img-top {
+        height: 250px;
+        object-fit: cover;
+    }
+</style>

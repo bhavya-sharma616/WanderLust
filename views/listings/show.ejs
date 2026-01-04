@@ -1,0 +1,106 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="card-layout">
+
+
+<div class="card show-card listing-card">
+  <% const imgSrc = listing.image && listing.image.url ? listing.image.url : listing.image %>
+  <img src="<%= imgSrc %>" class="card-img-top show-img" alt="listing image">
+  <div class="card-body">
+    <h5 class="card-title mt-2"><b><%= listing.title %></b></h5>
+    
+    <p class="card-text">
+      <i>Owned By - <%= listing.owner.username%></i><br><br>
+
+      <%= listing.description %>
+    </p>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">&#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>/night</li>
+    <li class="list-group-item"><%= listing.location %></li>
+    <li class="list-group-item"><%= listing.country %></li>
+  </ul>
+  <% if(currUser && listing.owner._id.equals(currUser._id)) {%>
+  <div class="card-body">
+    <div class="show-btn">
+        <form action="/listings/<%= listing._id %>/edit" >
+          <button class="btn btn-dark edit-btn">Edit</button>
+        </form>
+        <form method="post" action="/listings/<%= listing._id %>?_method=DELETE" >
+          <button class="btn btn-dark ">Delete</button>
+        </form>
+    </div>
+
+  </div>
+<%}%>
+  <hr>
+  <div class="p-3">
+  <%if(currUser){%>
+    <h4>Leave a Review</h4>
+    <form action="/listings/<%= listing.id %>/reviews" method="post" novalidate class="mb-3 needs-validation">
+
+      <div class="mb-3 mt-3">
+        <label for="rating" class="form-label">
+          Rating
+        </label>
+      <fieldset class="starability-slot">
+        
+          
+          <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+          <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+          <label for="first-rate1" title="Terrible">1 star</label>
+          <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+          <label for="first-rate2" title="Not good">2 stars</label>
+          <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+          <label for="first-rate3" title="Average">3 stars</label>
+          <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+          <label for="first-rate4" title="Very good">4 stars</label>
+          <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+          <label for="first-rate5" title="Amazing">5 stars</label>
+      </fieldset>
+      </div>
+      <div class="mb-3 mt-3 ">
+        <label for="comment" class="form-label">Comment</label>
+        <textarea name="review[comment]" id="comment" cols="80" rows="5" class="form-control" required minlength="1"></textarea>
+        <div class="invalid-feedback">
+          Please add some comments for review.
+        </div>
+      </div>
+      <button class="btn btn-outline-dark">Submit</button>
+    </form>
+
+    <hr>
+    <%}%>
+    <% if(listing.reviews.length>0){%>
+    <p><b>All Reviews</b></p>
+    <div class="row reviews-row g-3">
+
+    <% for(review of listing.reviews){ %>
+      <div class="col-md-6">
+        <div class="card h-100">
+           <div class="card-body">
+            <h5 class="card-title">@<%= review.author ? review.author.username : "Anonymous" %></h5>
+            <p class="starability-result card-text" 
+              data-rating=<%=review.rating%>>
+            </p>
+            <p class="card-text"><%=review.comment%></p>
+            <form class="mb-2" method="post" action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE" >
+            <button class="btn btn-dark btn-sm" >Delete</button>
+            </form>
+           </div>
+        </div>
+      </div>
+      <% } %>
+<%}%>
+      <div class="mapouter" style="position:relative; text-align:right; width:500px; height:450px;">
+  <div class="gmap_canvas" style="overflow:hidden; background:none!important; width:500px; height:450px;">
+    <iframe width="500px" height="450px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?q=<%=listing.location%>&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"></iframe>
+  </div>
+  <a href="https://norsumediagroup.com/embed-google-map-website-free" target="_blank" rel="noopener noreferrer" class="gme-generated-link">Embed Map on Website for Free</a>
+  <style>
+   .mapouter{position:relative;text-align:right;} .gmap_canvas{overflow:hidden;background:none!important;} .gmap_canvas iframe{width:100%;height:100%;} .mapouter a{display:block;font-size:0.85em;text-align:center;padding:5px 0;color:#6c757d;text-decoration:none;} .gme-generated-link{display:none!important;}
+  </style>
+</div>
+    </div>
+  </div>
+</div>
+</div>
